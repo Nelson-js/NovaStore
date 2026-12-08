@@ -2,7 +2,7 @@
 
 Tienda en línea desarrollada con **Angular**. Ofrece un catálogo de productos de belleza, tecnología, hogar y moda, con carrito de compras, tema claro/oscuro y un diseño totalmente responsivo.
 
-> **Prototipo:**
+> **Prototipo:**https://nova-store-appweb.onrender.com/
 
 ---
 
