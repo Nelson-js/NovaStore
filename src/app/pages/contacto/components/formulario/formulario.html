@@ -1,0 +1,66 @@
+<div class="card">
+  @if (sent()) {
+    <div class="done">
+      <svg class="done__check" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="23" />
+        <path d="M15 27l8 8 14-16" />
+      </svg>
+      <h2>¡Mensaje enviado!</h2>
+      <p>Gracias, {{ form.controls.nombre.value }}. Te responderemos pronto a {{ form.controls.correo.value }}.</p>
+      <button class="btn btn--ghost" type="button" (click)="reset()">Enviar otro mensaje</button>
+    </div>
+  } @else {
+    <h2>Envíanos un mensaje</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="row">
+        <div class="field" [class.invalid]="error('nombre')">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" formControlName="nombre" autocomplete="name" placeholder="Tu nombre" />
+          @if (error('nombre'); as e) {
+            <small class="err">{{ e }}</small>
+          }
+        </div>
+
+        <div class="field" [class.invalid]="error('correo')">
+          <label for="correo">Correo</label>
+          <input id="correo" type="email" formControlName="correo" autocomplete="email" placeholder="tu@correo.com" />
+          @if (error('correo'); as e) {
+            <small class="err">{{ e }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="asunto">Asunto</label>
+        <select id="asunto" formControlName="asunto">
+          <option value="consulta">Consulta sobre un producto</option>
+          <option value="pedido">Estado de un pedido</option>
+          <option value="devolucion">Cambios y devoluciones</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="field" [class.invalid]="error('mensaje')">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="5" formControlName="mensaje" [maxlength]="maxMensaje" placeholder="Cuéntanos cómo podemos ayudarte…"></textarea>
+        <div class="meta">
+          @if (error('mensaje'); as e) {
+            <small class="err">{{ e }}</small>
+          } @else {
+            <span></span>
+          }
+          <small class="count">{{ form.controls.mensaje.value.length }}/{{ maxMensaje }}</small>
+        </div>
+      </div>
+
+      <button class="btn btn--block" type="submit" [disabled]="sending()">
+        @if (sending()) {
+          <span class="spinner"></span> Enviando…
+        } @else {
+          Enviar mensaje
+        }
+      </button>
+    </form>
+  }
+</div>

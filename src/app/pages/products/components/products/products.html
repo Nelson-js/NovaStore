@@ -1,0 +1,48 @@
+<div class="results-bar" aria-live="polite">
+  <h2 class="results-bar__title" [title]="store.title()">{{ store.title() }}</h2>
+  @if (!store.loading() && !store.error()) {
+    <span class="results-bar__count">
+      {{ store.count() }} {{ store.count() === 1 ? 'producto' : 'productos' }}
+    </span>
+  }
+</div>
+
+@if (store.loading()) {
+  <div class="grid" aria-busy="true">
+    @for (s of skeletons; track s) {
+      <app-product-card [index]="s" />
+    }
+  </div>
+} @else if (store.error()) {
+  <div class="state">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>
+    <h3>No pudimos cargar los productos</h3>
+    <p>Revisa tu conexión e inténtalo de nuevo.</p>
+    <button class="btn" type="button" (click)="store.load(true)">Reintentar</button>
+  </div>
+} @else if (store.visible().length === 0) {
+  <div class="state">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5M8.5 11h5" /></svg>
+    <h3>Sin resultados</h3>
+    <p>No encontramos productos que coincidan con tu búsqueda.</p>
+    <button class="btn" type="button" (click)="store.resetFilters()">Ver todo el catálogo</button>
+  </div>
+} @else {
+  <div class="grid">
+    @for (p of store.visible(); track p.id; let i = $index) {
+      <app-product-card [product]="p" [index]="i % 12" />
+    }
+  </div>
+
+  @if (store.hasMore()) {
+    <div class="more">
+      <button class="btn btn--ghost" type="button" [disabled]="store.loadingMore()" (click)="store.loadMore()">
+        @if (store.loadingMore()) {
+          <span class="spinner"></span> Cargando…
+        } @else {
+          Ver más productos
+        }
+      </button>
+    </div>
+  }
+}

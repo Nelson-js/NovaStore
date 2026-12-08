@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  animation: fade 0.4s both;
+}
+
+.catalog {
+  padding: 28px 0 64px;
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}

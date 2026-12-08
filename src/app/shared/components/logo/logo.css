@@ -1,0 +1,57 @@
+:host {
+  display: inline-flex;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0px;
+  color: var(--text);
+}
+
+.logo__mark {
+  width: 100%;
+  height: 60px;
+  stroke: none;
+  transition: transform 0.6s var(--ease);
+}
+
+/* :host(:hover) .logo__mark {
+  transform: rotate(90deg) scale(1.08);
+} */
+
+.logo__disc {
+  fill: var(--c-primary);
+}
+
+.logo__ring {
+  fill: none;
+  stroke: var(--c-secondary);
+  stroke-width: 2.5;
+}
+
+.logo__star {
+  fill: var(--c-accent);
+}
+
+.logo__word {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.logo__word b {
+  color: var(--link);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .logo__word {
+    font-size: 1.1rem;
+  }
+}
+
+
+.logo__mark.hidden {
+  display: none;
+}

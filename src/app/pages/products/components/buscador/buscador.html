@@ -1,0 +1,22 @@
+<div class="search" [class.has-value]="store.query()">
+  <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.5-3.5" />
+  </svg>
+
+  <input
+    #q
+    type="search"
+    placeholder="Buscar productos por nombre…"
+    aria-label="Buscar productos por nombre"
+    autocomplete="off"
+    [value]="store.query()"
+    (input)="store.search(q.value)"
+  />
+
+  @if (store.query()) {
+    <button class="search__clear" type="button" aria-label="Limpiar búsqueda" (click)="store.clearSearch(); q.focus()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  }
+</div>

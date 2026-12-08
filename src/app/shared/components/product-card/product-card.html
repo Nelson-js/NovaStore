@@ -1,0 +1,56 @@
+@if (product(); as p) {
+  <article
+    class="card"
+    [style.--i]="index()"
+    tabindex="0"
+    role="button"
+    [attr.aria-label]="'Ver detalle de ' + p.title"
+    (click)="detail.open(p)"
+    (keydown.enter)="detail.open(p)"
+  >
+    <div class="card__media shimmer">
+      <img [src]="p.thumbnail" [alt]="p.title" loading="lazy" (load)="loaded($event)" (error)="loaded($event)" />
+      @if (p.discountPercentage >= 5) {
+        <span class="tag tag--sale">-{{ p.discountPercentage | number: '1.0-0' }}%</span>
+      }
+      @if (p.stock <= 0) {
+        <span class="tag tag--out">Agotado</span>
+      }
+      <button class="fav" type="button" [class.on]="favs.has(p.id)" [attr.aria-pressed]="favs.has(p.id)" aria-label="Marcar como favorito" (click)="toggleFav(p, $event)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 3.7 5 6.8 5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.1 0 5.1 2.9 4 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" />
+        </svg>
+      </button>
+      <span class="card__peek">Ver detalle</span>
+    </div>
+
+    <div class="card__body">
+      <span class="cat-label">{{ pretty(p.category) }}</span>
+      <h3 class="card__title">{{ p.title }}</h3>
+      <div class="rating">
+        <span class="stars" aria-hidden="true" [style.--r]="stars(p.rating)">★★★★★</span>
+        <span class="rating__n">{{ p.rating | number: '1.1-1' }}</span>
+      </div>
+      <div class="card__foot">
+        <div class="price">
+          <span class="price__now">{{ p.price | currency }}</span>
+          @if (p.discountPercentage >= 5) {
+            <span class="price__old">{{ original(p) | currency }}</span>
+          }
+        </div>
+        <button class="add" type="button" [disabled]="p.stock <= 0" aria-label="Agregar al carrito" title="Agregar al carrito" (click)="add(p, $event)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+      </div>
+    </div>
+  </article>
+} @else {
+  <div class="card card--skeleton" [style.--i]="index()" aria-hidden="true">
+    <div class="card__media shimmer"></div>
+    <div class="card__body">
+      <div class="line shimmer"></div>
+      <div class="line line--short shimmer"></div>
+      <div class="line line--price shimmer"></div>
+    </div>
+  </div>
+}

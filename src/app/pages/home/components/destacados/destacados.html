@@ -1,0 +1,25 @@
+<section class="wrap destacados">
+  <div class="head">
+    <h2>Los más valorados</h2>
+    <a class="more" routerLink="/productos">Ver todo el catálogo →</a>
+  </div>
+
+  @if (loading()) {
+    <div class="grid" aria-busy="true">
+      @for (s of skeletons; track s) {
+        <app-product-card [index]="s" />
+      }
+    </div>
+  } @else if (error()) {
+    <div class="state">
+      <p>No pudimos cargar los productos destacados.</p>
+      <button class="btn" type="button" (click)="load()">Reintentar</button>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (p of products(); track p.id; let i = $index) {
+        <app-product-card [product]="p" [index]="i" />
+      }
+    </div>
+  }
+</section>

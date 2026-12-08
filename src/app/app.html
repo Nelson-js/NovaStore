@@ -1,0 +1,16 @@
+<app-header />
+
+<main>
+  <router-outlet />
+</main>
+
+<app-footer />
+
+<app-product-detail />
+<app-cart-drawer />
+
+<div class="toast" role="status" aria-live="polite" [class.show]="notificaciones.visible()">{{ notificaciones.message() }}</div>
+
+<button class="to-top" type="button" [class.show]="showTop()" aria-label="Volver arriba" (click)="scrollTop()">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+</button>

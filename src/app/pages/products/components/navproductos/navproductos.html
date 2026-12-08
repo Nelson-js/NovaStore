@@ -1,0 +1,40 @@
+<div class="nav">
+  <div class="chips" role="tablist" aria-label="Categorías">
+    <button class="chip" type="button" role="tab" [class.active]="!store.category() && !store.query()" [attr.aria-selected]="!store.category() && !store.query()" (click)="store.selectCategory('')">
+      Todos
+    </button>
+    @for (c of store.categories(); track c) {
+      <button class="chip" type="button" role="tab" [class.active]="store.category() === c" [attr.aria-selected]="store.category() === c" (click)="store.selectCategory(c)">
+        {{ pretty(c) }}
+      </button>
+    }
+  </div>
+
+  <div class="tools">
+    <button
+      class="fav-chip"
+      type="button"
+      [class.active]="store.onlyFavs()"
+      [disabled]="favs.count() === 0"
+      [attr.aria-pressed]="store.onlyFavs()"
+      (click)="store.toggleFavs()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 3.7 5 6.8 5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.1 0 5.1 2.9 4 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" />
+      </svg>
+      Favoritos
+      @if (favs.count()) {
+        <span class="fav-chip__n">{{ favs.count() }}</span>
+      }
+    </button>
+
+    <label class="sort">
+      <span>Ordenar</span>
+      <select [value]="store.sortId()" (change)="store.setSort($any($event.target).value)" aria-label="Ordenar productos">
+        @for (s of sorts; track s.id) {
+          <option [value]="s.id" [selected]="s.id === store.sortId()">{{ s.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+</div>

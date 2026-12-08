@@ -1,0 +1,14 @@
+<span class="logo">
+  <img
+    class="logo__mark"
+    [class.hidden]="themeService.theme() === 'dark'"
+    src="assets/images/nova-store-light.webp"
+    alt=""
+  />
+  <img
+    class="logo__mark"
+    [class.hidden]="themeService.theme() !== 'dark'"
+    src="assets/images/nova-store-dark.webp"
+    alt=""
+  />
+</span>

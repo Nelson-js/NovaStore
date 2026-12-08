@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  margin-top: -36px; /* se monta sobre el hero */
+  position: relative;
+  z-index: 2;
+}
+
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.beneficio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: rise 0.6s var(--ease) both;
+  animation-delay: calc(0.3s + var(--i, 0) * 80ms);
+  transition: transform 0.3s var(--ease), background-color 0.4s;
+}
+
+.beneficio:hover {
+  transform: translateY(-4px);
+}
+
+.beneficio__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--link) 16%, transparent);
+  color: var(--link);
+  transition: transform 0.4s var(--ease), background-color 0.3s, color 0.3s;
+}
+
+.beneficio:hover .beneficio__icon {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.beneficio__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}

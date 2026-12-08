@@ -1,0 +1,58 @@
+<section
+  class="slide"
+  role="region"
+  aria-roledescription="carrusel"
+  aria-label="Destacados"
+  (mouseenter)="paused.set(true)"
+  (mouseleave)="paused.set(false)"
+  (focusin)="paused.set(true)"
+  (focusout)="paused.set(false)"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
+  <div class="slide__track" [style.transform]="'translateX(-' + index() * 100 + '%)'">
+    @for (s of slides; track s.id; let i = $index) {
+      <article
+  class="slide__item"
+  [class.active]="i === index()"
+  [style.background-image]="'url(' + s.image + ')'"
+  [attr.aria-hidden]="i !== index()"
+  [attr.inert]="i === index() ? null : ''"
+>
+        <div class="wrap slide__in">
+          <p class="slide__eyebrow">{{ s.eyebrow }}</p>
+          <h2 class="slide__title">
+            {{ s.title }}
+            <span>{{ s.accent }}</span>
+          </h2>
+          <p class="slide__text">{{ s.text }}</p>
+          <button class="btn btn--accent" type="button" (click)="cta.emit(s.action)">
+            {{ s.cta }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+
+  <button class="arrow arrow--prev" type="button" aria-label="Slide anterior" (click)="prev()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+  </button>
+  <button class="arrow arrow--next" type="button" aria-label="Slide siguiente" (click)="next()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+  </button>
+
+  <div class="dots" role="tablist" aria-label="Elegir slide">
+    @for (s of slides; track s.id; let i = $index) {
+      <button
+        class="dot"
+        type="button"
+        role="tab"
+        [class.active]="i === index()"
+        [attr.aria-selected]="i === index()"
+        [attr.aria-label]="'Ir al slide ' + (i + 1)"
+        (click)="go(i)"
+      ></button>
+    }
+  </div>
+</section>

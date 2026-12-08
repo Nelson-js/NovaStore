@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.4s;
+}
+
+h2 {
+  margin-bottom: 18px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--surface-2);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--link);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 18%, transparent);
+}
+
+.invalid input,
+.invalid textarea {
+  border-color: #e5484d;
+  animation: shake 0.35s;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.err {
+  color: #e5484d;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.count {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Estado enviado */
+.done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 8px;
+  text-align: center;
+  animation: rise 0.5s var(--ease) both;
+}
+
+.done h2 {
+  margin: 0;
+}
+
+.done p {
+  max-width: 40ch;
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.done__check {
+  width: 84px;
+  height: 84px;
+  stroke: var(--link);
+  stroke-width: 3;
+}
+
+.done__check circle {
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  animation: draw 0.7s var(--ease) forwards;
+}
+
+.done__check path {
+  stroke: var(--accent);
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.5s 0.5s var(--ease) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

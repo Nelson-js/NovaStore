@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  padding-bottom: 72px;
+  animation: fade 0.4s both;
+}
+
+.intro {
+  margin-bottom: 36px;
+  padding: clamp(40px, 7vw, 80px) 0 clamp(56px, 8vw, 90px);
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #fff;
+}
+
+.intro .wrap > * {
+  animation: rise 0.7s var(--ease) both;
+}
+
+.intro .wrap > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.intro .wrap > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.intro__eyebrow {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.intro__text {
+  max-width: 52ch;
+  margin: 12px 0 0;
+  opacity: 0.9;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 24px;
+  margin-top: -60px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -40px;
+  }
+}

@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  padding: 56px 0 48px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 22px;
+}
+
+.head h2 {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 800;
+}
+
+.more {
+  font-weight: 700;
+  text-decoration: none;
+  transition: letter-spacing 0.25s var(--ease);
+}
+
+.more:hover {
+  letter-spacing: 0.02em;
+}

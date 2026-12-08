@@ -1,0 +1,158 @@
+/* Sticky solo en escritorio; en móvil ocuparía demasiado alto. */
+:host {
+  display: block;
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  background: var(--bg);
+  transition: background-color 0.4s;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.chips {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 2px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip,
+.fav-chip {
+  flex: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+.chip {
+  scroll-snap-align: start;
+}
+
+.chip:hover,
+.fav-chip:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px var(--link);
+}
+
+.chip.active {
+  background: var(--c-secondary);
+  color: #08171b;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--c-secondary) 40%, transparent);
+}
+
+.tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.fav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fav-chip svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fav-chip.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.fav-chip.active svg {
+  fill: currentColor;
+}
+
+.fav-chip__n {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-size: 0.75rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.sort select {
+  height: 40px;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.sort select:hover,
+.sort select:focus {
+  border-color: var(--link);
+}
+
+@media (max-width: 860px) {
+  :host {
+    position: static;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .tools {
+    flex: initial;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  /* El selector ocupa el espacio que deja el chip de favoritos */
+  .sort {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sort span {
+    display: none; /* el select ya tiene aria-label="Ordenar productos" */
+  }
+
+  .sort select {
+    width: 100%;
+    min-width: 0;
+  }
+}

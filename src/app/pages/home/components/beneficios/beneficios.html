@@ -1,0 +1,13 @@
+<section class="wrap beneficios" aria-label="Beneficios">
+  @for (b of items; track b.title; let i = $index) {
+    <article class="beneficio" [style.--i]="i">
+      <span class="beneficio__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="b.icon" /></svg>
+      </span>
+      <div>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+      </div>
+    </article>
+  }
+</section>
