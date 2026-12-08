@@ -1,59 +1,124 @@
-# NovaStore
+# NOVA Store
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.15.
+Tienda en línea desarrollada con **Angular**. Ofrece un catálogo de productos de belleza, tecnología, hogar y moda, con carrito de compras, tema claro/oscuro y un diseño totalmente responsivo.
 
-## Development server
+> **Prototipo:**
 
-To start a local development server, run:
+---
+
+## Características
+
+- **Página de inicio** con hero, carrusel de destacados, sección de beneficios y llamadas a la acción.
+- **Catálogo de productos** con búsqueda por nombre, filtro por categoría y ordenamiento (por ejemplo, mayor descuento o mejor valorados).
+- **Favoritos** para guardar los productos que más te gustan.
+- **Carrito de compras** accesible desde cualquier página, con contador animado en el encabezado.
+- **Tema claro y oscuro** con transición animada; el logo se adapta a cada tema.
+- **Diseño responsivo**: el menú de navegación se convierte en un menú hamburguesa en pantallas pequeñas.
+- **Carrusel** con reproducción automática, flechas, indicadores y deslizamiento táctil (respeta `prefers-reduced-motion`).
+- **Página de contacto**.
+- **Accesibilidad**: etiquetas ARIA, navegación por teclado (`Esc` cierra el menú).
+
+## Tecnologías
+
+- [Angular](https://angular.dev/) con componentes standalone
+- Signals y la nueva sintaxis de control de flujo (`@if`, `@for`)
+- Angular Router
+- TypeScript
+- HTML5 y CSS3 (variables CSS para temas, sin frameworks de estilos)
+
+## Requisitos previos
+
+- [Node.js](https://nodejs.org/) (versión LTS recomendada)
+- npm (incluido con Node.js)
+- [Angular CLI](https://angular.dev/tools/cli)
 
 ```bash
-ng serve
+npm install -g @angular/cli
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Instalación y uso
 
-## Code scaffolding
+1. Clona el repositorio:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+   ```bash
+   git clone https://github.com/Nelson-js/nova-store.git
+   cd nova-store
+   ```
 
-```bash
-ng generate component component-name
+2. Instala las dependencias:
+
+   ```bash
+   npm install
+   ```
+
+3. Inicia el servidor de desarrollo:
+
+   ```bash
+   ng serve
+   ```
+
+4. Abre [http://localhost:4200](http://localhost:4200) en tu navegador. La aplicación se recarga automáticamente al guardar cambios.
+
+## Scripts disponibles
+
+| Comando         | Descripción                                   |
+| --------------- | --------------------------------------------- |
+| `ng serve`      | Servidor de desarrollo en `localhost:4200`    |
+| `ng build`      | Compila el proyecto para producción en `dist/` |
+| `ng test`       | Ejecuta las pruebas unitarias                 |
+
+## Estructura del proyecto
+
+```text
+src/
+├── app/
+│   ├── core/
+│   │   └── services/
+│   │       ├── carrito.service.ts   # Estado del carrito
+│   │       └── tema.service.ts      # Tema claro/oscuro
+│   ├── shared/
+│   │   └── components/
+│   │       ├── header/              # Encabezado y navegación responsiva
+│   │       └── logo/                # Logo adaptable al tema
+│   └── pages/                       # Inicio, Productos, Contacto
+└── styles.css                       # Variables globales y estilos base
+public/
+├── assets/
+│   └── images/                      # Logos, fondos del hero y del carrusel
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Personalización
 
-```bash
-ng generate --help
-```
+### Temas
 
-## Building
+Los colores se controlan con variables CSS (`--c-primary`, `--c-secondary`, `--c-accent`, `--text`, `--header-bg`, entre otras).
 
-To build the project run:
+### Logo
+
+El logo se muestra en dos versiones, según el tema activo:
+
+- `assets/images/nova-store-light.webp`: texto oscuro, para el tema claro.
+- `assets/images/nova-store-dark.webp`: texto claro, para el tema oscuro.
+
+### Imágenes del hero y del carrusel
+
+- Hero: `assets/images/1.jpg`
+- Carrusel: `assets/images/2.webp`, `3.webp` y `4.webp`
+
+Se recomienda usar formato `.webp` y mantener cada imagen por debajo de ~250 KB para una carga rápida. En este prototipo utilice imágenes en formato .jpg
+
+## Despliegue
+
+Genera la versión de producción:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Los archivos quedarán en la carpeta `dist/`. Puedes publicarlos en servicios como GitHub Pages, Vercel, Netlify o Firebase Hosting.
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Autor
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Nélson Guillermo Ixcopal Cantoral**
+GitHub: [@Nelson-js](https://github.com/Nelson-js)
