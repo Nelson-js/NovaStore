@@ -18,7 +18,7 @@ export function originalPrice(p: Product): number {
 
 export function stockLabel(p: Product): string {
   if (p.stock <= 0) return 'Agotado';
-  if (p.stock <= 5) return `¡Últimas ${p.stock} unidades!`;
+  if (p.stock <= 50) return `¡Últimas ${p.stock} unidades!`;
   return 'En stock';
 }
 
