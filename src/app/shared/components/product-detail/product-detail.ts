@@ -1,9 +1,12 @@
+
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, HostListener, inject } from '@angular/core';
+
 import { Product } from '../../../core/models/product';
 import { CartService } from '../../../core/services/carrito.service';
 import { FavoritesService } from '../../../core/services/favorites.service';
 import { ProductDetailService } from '../../../core/services/product-detail.service';
+
 import {
   markLoaded,
   originalPrice,
@@ -21,6 +24,7 @@ import {
 export class ProductDetail {
   readonly detail = inject(ProductDetailService);
   readonly favs = inject(FavoritesService);
+
   private readonly cart = inject(CartService);
 
   readonly pretty = prettyCategory;
@@ -30,11 +34,19 @@ export class ProductDetail {
   readonly loaded = markLoaded;
 
   addToCart(p: Product): void {
-    this.cart.add(p, this.detail.qty());
+    if (p.stock <= 0) return;
+
+    const quantity = this.detail.qty();
+
+    if (quantity > p.stock || quantity < 1) return;
+
+    this.cart.add(p, quantity);
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    if (this.detail.selected()) this.detail.close();
+    if (this.detail.selected()) {
+      this.detail.close();
+    }
   }
 }

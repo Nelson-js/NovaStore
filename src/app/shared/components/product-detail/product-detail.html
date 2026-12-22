@@ -1,113 +1,283 @@
+
 @if (detail.selected(); as p) {
   <div class="overlay" (click)="detail.close()">
-    <article class="modal" role="dialog" aria-modal="true" [attr.aria-label]="p.title" (click)="$event.stopPropagation()">
-      <button class="modal__close" type="button" aria-label="Cerrar detalle" (click)="detail.close()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
+    <article
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'Detalle de ' + p.title"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="modal__header">
+        <button
+          class="back-button"
+          type="button"
+          (click)="detail.close()"
+          aria-label="Volver al catálogo"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5m7 7-7-7 7-7"/>
+          </svg>
+          <span>Volver al catálogo</span>
+        </button>
 
-      <div class="gallery">
-        <div class="gallery__main shimmer">
-          @for (img of [p.images[detail.imgIdx()]]; track img) {
-            <img class="gallery__img" [src]="img" [alt]="p.title" (load)="loaded($event)" />
-          }
-        </div>
-        @if (p.images.length > 1) {
-          <div class="thumbs">
-            @for (img of p.images; track img; let i = $index) {
-              <button class="thumb" type="button" [class.active]="i === detail.imgIdx()" [attr.aria-label]="'Imagen ' + (i + 1)" (click)="detail.imgIdx.set(i)">
-                <img [src]="img" alt="" loading="lazy" />
-              </button>
+        <button
+          class="modal__close"
+          type="button"
+          aria-label="Cerrar detalle"
+          (click)="detail.close()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal__content">
+
+        <section class="gallery" aria-label="Galería del producto">
+          <div class="gallery__main shimmer">
+            @for (img of [p.images[detail.imgIdx()]]; track img) {
+              <img
+                class="gallery__img"
+                [src]="img"
+                [alt]="p.title"
+                (load)="loaded($event)"
+              />
+            }
+
+            @if (p.discountPercentage >= 5) {
+              <span class="gallery__badge">
+                -{{ p.discountPercentage | number: '1.0-0' }}% DESCUENTO
+              </span>
+            }
+
+            @if (p.stock <= 0) {
+              <span class="gallery__stock gallery__stock--out">
+                Agotado
+              </span>
             }
           </div>
-        }
-      </div>
 
-      <div class="info">
-        <span class="cat-label">{{ pretty(p.category) }}@if (p.brand) { · {{ p.brand }} }</span>
-        <h2 class="info__title">{{ p.title }}</h2>
-
-        <div class="rating rating--lg">
-          <span class="stars" aria-hidden="true" [style.--r]="stars(p.rating)">★★★★★</span>
-          <span class="rating__n">{{ p.rating | number: '1.1-1' }}</span>
-          @if (p.reviews?.length) {
-            <span class="rating__reviews">· {{ p.reviews?.length }} reseñas</span>
+          @if (p.images.length > 1) {
+            <div class="thumbs" aria-label="Seleccionar imagen">
+              @for (img of p.images; track img; let i = $index) {
+                <button
+                  class="thumb"
+                  type="button"
+                  [class.active]="i === detail.imgIdx()"
+                  [attr.aria-label]="'Ver imagen ' + (i + 1)"
+                  [attr.aria-pressed]="i === detail.imgIdx()"
+                  (click)="detail.imgIdx.set(i)"
+                >
+                  <img [src]="img" alt="" loading="lazy"/>
+                </button>
+              }
+            </div>
           }
-        </div>
 
-        <div class="price price--lg">
-          <span class="price__now">{{ p.price | currency }}</span>
-          @if (p.discountPercentage >= 5) {
-            <span class="price__old">{{ original(p) | currency }}</span>
-            <span class="tag tag--sale tag--inline">-{{ p.discountPercentage | number: '1.0-0' }}%</span>
-          }
-        </div>
-
-        <p class="info__desc">{{ p.description }}</p>
-
-        @if (p.tags.length) {
-          <div class="tags">
-            @for (t of p.tags; track t) {
-              <span class="pill">#{{ t }}</span>
-            }
-          </div>
-        }
-
-        <ul class="facts">
-          <li [class.warn]="p.stock <= 5">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10" /></svg>
-            {{ stock(p) }}
-          </li>
-          @if (p.shippingInformation) {
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01" /></svg>
-              {{ p.shippingInformation }}
-            </li>
-          }
-          @if (p.warrantyInformation) {
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z M9 12l2 2 4-4" /></svg>
-              {{ p.warrantyInformation }}
-            </li>
-          }
-          @if (p.returnPolicy) {
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" /></svg>
-              {{ p.returnPolicy }}
-            </li>
-          }
-        </ul>
-
-        <div class="buy">
-          <div class="stepper" role="group" aria-label="Cantidad">
-            <button type="button" aria-label="Disminuir" [disabled]="detail.qty() <= 1" (click)="detail.stepQty(-1, p.stock)">−</button>
-            <output>{{ detail.qty() }}</output>
-            <button type="button" aria-label="Aumentar" [disabled]="detail.qty() >= p.stock" (click)="detail.stepQty(1, p.stock)">+</button>
-          </div>
-          <button class="btn btn--grow" type="button" [disabled]="p.stock <= 0" (click)="addToCart(p)">
-            Agregar al carrito
-          </button>
-          <button class="fav fav--lg" type="button" [class.on]="favs.has(p.id)" [attr.aria-pressed]="favs.has(p.id)" aria-label="Marcar como favorito" (click)="favs.toggle(p)">
+          <div class="gallery__hint">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 3.7 5 6.8 5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.1 0 5.1 2.9 4 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" />
+              <path d="M12 3v18M3 12h18"/>
             </svg>
-          </button>
-        </div>
+            <span>{{ p.images.length }} imágenes disponibles</span>
+          </div>
+        </section>
 
-        @if (p.reviews?.length) {
-          <div class="reviews">
-            <h3>Reseñas</h3>
-            @for (r of p.reviews; track $index) {
-              <div class="review">
-                <div class="review__head">
-                  <b>{{ r.reviewerName }}</b>
-                  <span class="stars" aria-hidden="true" [style.--r]="stars(r.rating)">★★★★★</span>
-                  <time>{{ r.date | date: 'mediumDate' }}</time>
-                </div>
-                <p>{{ r.comment }}</p>
-              </div>
+        <section class="info">
+
+          <div class="info__category">
+            <span class="category-dot"></span>
+            {{ pretty(p.category) }}
+            @if (p.brand) {
+              <span class="info__separator">/</span>
+              {{ p.brand }}
             }
           </div>
-        }
+
+          <h2 class="info__title">{{ p.title }}</h2>
+
+          <div class="rating rating--lg">
+            <span
+              class="stars"
+              aria-hidden="true"
+              [style.--r]="stars(p.rating)"
+            >★★★★★</span>
+
+            <strong>{{ p.rating | number: '1.1-1' }}</strong>
+
+            @if (p.reviews?.length) {
+              <span class="rating__reviews">
+                ({{ p.reviews?.length }} reseñas)
+              </span>
+            }
+          </div>
+
+          <div class="info__divider"></div>
+
+          <div class="price-section">
+            <span class="price-section__label">Precio del producto</span>
+
+            <div class="price price--lg">
+              <span class="price__now">{{ p.price | currency }}</span>
+
+              @if (p.discountPercentage >= 5) {
+                <span class="price__old">
+                  {{ original(p) | currency }}
+                </span>
+              }
+            </div>
+
+            @if (p.discountPercentage >= 5) {
+              <span class="price-section__saving">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6"/>
+                </svg>
+                Ahorras {{ original(p) - p.price | currency }}
+              </span>
+            }
+          </div>
+
+          <p class="info__desc">{{ p.description }}</p>
+
+          @if (p.tags.length) {
+            <div class="tags">
+              @for (t of p.tags; track t) {
+                <span class="pill">#{{ t }}</span>
+              }
+            </div>
+          }
+
+          <div class="facts-section">
+            <h3 class="section-label">Información del producto</h3>
+
+            <ul class="facts">
+              <li [class.warn]="p.stock <= 5 && p.stock > 0"
+                  [class.facts__out]="p.stock <= 0">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/>
+                </svg>
+                <span>{{ stock(p) }}</span>
+              </li>
+
+              @if (p.shippingInformation) {
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01"/>
+                  </svg>
+                  <span>{{ p.shippingInformation }}</span>
+                </li>
+              }
+
+              @if (p.warrantyInformation) {
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z M9 12l2 2 4-4"/>
+                  </svg>
+                  <span>{{ p.warrantyInformation }}</span>
+                </li>
+              }
+
+              @if (p.returnPolicy) {
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>
+                  </svg>
+                  <span>{{ p.returnPolicy }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="purchase">
+            <h3 class="section-label">Cantidad</h3>
+
+            <div class="buy">
+              <div class="stepper" role="group" aria-label="Cantidad">
+                <button
+                  type="button"
+                  aria-label="Disminuir cantidad"
+                  [disabled]="detail.qty() <= 1"
+                  (click)="detail.stepQty(-1, p.stock)"
+                >−</button>
+
+                <output aria-live="polite">{{ detail.qty() }}</output>
+
+                <button
+                  type="button"
+                  aria-label="Aumentar cantidad"
+                  [disabled]="detail.qty() >= p.stock"
+                  (click)="detail.stepQty(1, p.stock)"
+                >+</button>
+              </div>
+
+              <button
+                class="btn btn--grow"
+                type="button"
+                [disabled]="p.stock <= 0"
+                (click)="addToCart(p)"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3h2l2.5 12h11L21 7H6 M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01"/>
+                </svg>
+                {{ p.stock <= 0 ? 'Producto agotado' : 'Agregar al carrito' }}
+              </button>
+
+              <button
+                class="fav fav--lg"
+                type="button"
+                [class.on]="favs.has(p.id)"
+                [attr.aria-pressed]="favs.has(p.id)"
+                aria-label="Marcar como favorito"
+                (click)="favs.toggle(p)"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 3.7 5 6.8 5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.1 0 5.1 2.9 4 6.2-1.7 4.7-9.2 9.3-9.2 9.3z"/>
+                </svg>
+              </button>
+            </div>
+
+            <p class="purchase__secure">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/>
+              </svg>
+              Compra con confianza
+            </p>
+          </div>
+
+          @if (p.reviews?.length) {
+            <section class="reviews">
+              <div class="reviews__heading">
+                <h3>Opiniones de clientes</h3>
+                <span>{{ p.reviews?.length ?? 0 }} reseñas</span>
+              </div>
+
+              @for (r of p.reviews; track $index) {
+                <article class="review">
+                  <div class="review__head">
+                    <div class="review__avatar">
+                      {{ r.reviewerName.charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div class="review__user">
+                      <b>{{ r.reviewerName }}</b>
+                      <time>{{ r.date | date: 'mediumDate' }}</time>
+                    </div>
+
+                    <span
+                      class="stars"
+                      aria-label="Valoración"
+                      [style.--r]="stars(r.rating)"
+                    >★★★★★</span>
+                  </div>
+
+                  <p>{{ r.comment }}</p>
+                </article>
+              }
+            </section>
+          }
+
+        </section>
       </div>
     </article>
   </div>
