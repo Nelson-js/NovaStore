@@ -208,6 +208,16 @@
   color: var(--link);
 }
 
+.add--reserve {
+  background: transparent;
+  color: var(--link);
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+}
+
+.add--reserve:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
 .add:disabled {
   border-color: var(--border);
   background: var(--surface-2);

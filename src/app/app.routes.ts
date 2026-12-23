@@ -16,5 +16,10 @@ export const routes: Routes = [
     title: 'Contacto · NOVA Store',
     loadComponent: () => import('./pages/contacto/contacto').then((m) => m.Contacto),
   },
+  {
+    path: 'reservar',
+    loadComponent: () =>
+      import('./pages/reservation/reservation').then((m) => m.ReservationPage),
+  },
   { path: '**', redirectTo: '' },
 ];
