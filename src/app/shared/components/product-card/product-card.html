@@ -1,56 +1,105 @@
+
 @if (product(); as p) {
-<article class="card" [style.--i]="index()">
-  <div class="card__media shimmer">
-    <img [src]="p.thumbnail" [alt]="p.title" width="300" height="300" decoding="async"
-      [attr.loading]="index() < 4 ? 'eager' : 'lazy'" (load)="loaded($event)" (error)="loaded($event)" />
-    @if (p.discountPercentage >= 5) {
-    <span class="tag tag--sale">-{{ p.discountPercentage | number: '1.0-0' }}%</span>
-    }
-    <button class="fav" type="button" [class.on]="favs.has(p.id)" [attr.aria-pressed]="favs.has(p.id)"
-      [attr.aria-label]="'Favorito: ' + p.title" (click)="favs.toggle(p)">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 3.7 5 6.8 5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.1 0 5.1 2.9 4 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" />
-      </svg>
-    </button>
-  </div>
+  <article
+    class="card"
+    [style.--i]="index()"
+    (click)="detail.open(p)"
+    (keydown.enter)="detail.open(p)"
+    tabindex="0"
+    role="button"
+    [attr.aria-label]="'Ver detalle de ' + p.title"
+  >
+    <div class="card__media shimmer">
+      <img
+        [src]="p.thumbnail"
+        [alt]="p.title"
+        width="300"
+        height="300"
+        decoding="async"
+        [attr.loading]="index() < 4 ? 'eager' : 'lazy'"
+        (load)="loaded($event)"
+        (error)="loaded($event)"
+      />
 
-  <div class="card__body">
-    <span class="cat-label">{{ pretty(p.category) }}</span>
-    <h3 class="card__title">
-      <button class="card__open" type="button" (click)="detail.open(p)">{{ p.title }}</button>
-    </h3>
-    <p class="card__desc">{{ p.description }}</p>
-    <div class="rating">
-      <span class="stars" aria-hidden="true" [style.--r]="stars(p.rating)">★★★★★</span>
-      <span class="rating__n">{{ p.rating | number: '1.1-1' }}</span>
-    </div>
+      @if (p.discountPercentage >= 5) {
+        <span class="tag tag--sale">
+          -{{ p.discountPercentage | number: '1.0-0' }}%
+        </span>
+      }
 
-    <div class="card__foot">
-      <div class="price">
-        <span class="price__now">{{ p.price | currency }}</span>
-        @if (p.discountPercentage >= 5) {
-        <s class="price__old">{{ original(p) | currency }}</s>
-        <span class="price__save">Ahorras {{ original(p) - p.price | currency }}</span>
-        }
-      </div>
-      <span class="stock" [class.stock--low]="p.stock <= 5">
-        @if (p.stock <= 0) { Agotado } @else if (p.stock <= 5) { Quedan {{ p.stock }} } @else { Disponible }
-      </span>
-      <button class="add" type="button" [class.add--done]="added()" [disabled]="p.stock <= 0" (click)="add(p)">
-        <span aria-live="polite">{{ p.stock <= 0 ? 'Sin existencias' : added() ? 'Agregado ✓' : 'Agregar al carrito' }}</span>
+      <button
+        class="fav"
+        type="button"
+        [class.on]="favs.has(p.id)"
+        [attr.aria-pressed]="favs.has(p.id)"
+        [attr.aria-label]="'Favorito: ' + p.title"
+        (click)="$event.stopPropagation(); favs.toggle(p)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 7.9 3.7 5 6.8 5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.1 0 5.1 2.9 4 6.2-1.7 4.7-9.2 9.3-9.2 9.3z" />
+        </svg>
       </button>
     </div>
-  </div>
-</article>
+
+    <div class="card__body">
+      <span class="cat-label">{{ pretty(p.category) }}</span>
+
+      <h3 class="card__title">
+        {{ p.title }}
+      </h3>
+
+      <p class="card__desc">{{ p.description }}</p>
+
+      <div class="rating">
+        <span class="stars" aria-hidden="true" [style.--r]="stars(p.rating)">★★★★★</span>
+        <span class="rating__n">{{ p.rating | number: '1.1-1' }}</span>
+      </div>
+
+      <div class="card__foot">
+        <div class="price">
+          <span class="price__now">{{ p.price | currency }}</span>
+
+          @if (p.discountPercentage >= 5) {
+            <s class="price__old">{{ original(p) | currency }}</s>
+            <span class="price__save">
+              Ahorras {{ original(p) - p.price | currency }}
+            </span>
+          }
+        </div>
+
+        <span class="stock" [class.stock--low]="p.stock <= 5">
+          @if (p.stock <= 0) {
+            Agotado
+          } @else if (p.stock <= 5) {
+            Quedan {{ p.stock }}
+          } @else {
+            Disponible
+          }
+        </span>
+
+        <button
+          class="add"
+          type="button"
+          [class.add--done]="added()"
+          [disabled]="p.stock <= 0"
+          (click)="$event.stopPropagation(); add(p)"
+        >
+          <span aria-live="polite">
+            {{ p.stock <= 0 ? 'Sin existencias' : added() ? 'Agregado ✓' : 'Agregar al carrito' }}
+          </span>
+        </button>
+      </div>
+    </div>
+  </article>
 } @else {
-<div class="card card--skeleton" [style.--i]="index()" aria-hidden="true">
-  <div class="card__media shimmer"></div>
-  <div class="card__body">
-    <div class="line line--short shimmer"></div>
-    <div class="line shimmer"></div>
-    <div class="line shimmer"></div>
-    <div class="line line--price shimmer"></div>
-    <div class="line line--button shimmer"></div>
+  <div class="card card--skeleton" [style.--i]="index()" aria-hidden="true">
+    <div class="card__media shimmer"></div>
+    <div class="card__body">
+      <div class="line line--short shimmer"></div>
+      <div class="line shimmer"></div>
+      <div class="line shimmer"></div>
+      <div class="line line--price shimmer"></div>
+      <div class="line line--button shimmer"></div>
+    </div>
   </div>
-</div>
 }
