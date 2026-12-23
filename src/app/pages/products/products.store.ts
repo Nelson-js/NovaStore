@@ -16,13 +16,15 @@ export class ProductsStore implements OnDestroy {
   readonly total = signal(0);
   readonly categories = signal<string[]>([]);
   readonly loading = signal(true);
-  readonly loadingMore = signal(false);
   readonly error = signal(false);
 
   readonly query = signal('');
   readonly category = signal('');
   readonly sortId = signal('relevance');
   readonly onlyFavs = signal(false);
+
+  readonly page = signal(1);
+  private readonly pageSize = signal(0);
 
   readonly visible = computed(() => {
     const list = this.products();
@@ -32,7 +34,20 @@ export class ProductsStore implements OnDestroy {
   });
 
   readonly count = computed(() => (this.onlyFavs() ? this.visible().length : this.total()));
-  readonly hasMore = computed(() => !this.onlyFavs() && this.products().length < this.total());
+
+  readonly totalPages = computed(() =>
+    this.pageSize() ? Math.ceil(this.total() / this.pageSize()) : 1,
+  );
+
+  readonly pages = computed<(number | null)[]>(() => {
+    const last = this.totalPages();
+    const current = this.page();
+    if (last <= 7) return Array.from({ length: last }, (_, i) => i + 1);
+    const start = Math.max(2, Math.min(current - 1, last - 4));
+    const end = Math.min(last - 1, Math.max(current + 1, 5));
+    const middle = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+    return [1, start > 2 ? null : [], middle, end < last - 1 ? null : [], last].flat();
+  });
 
   readonly title = computed(() => {
     const q = this.query().trim();
@@ -43,6 +58,7 @@ export class ProductsStore implements OnDestroy {
   });
 
   private sub?: Subscription;
+  private searchPending = false;
   private searchTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -51,38 +67,37 @@ export class ProductsStore implements OnDestroy {
       error: () => undefined,
     });
 
-    // Si se quita el último favorito mientras se filtra por favoritos, se apaga el filtro.
     effect(() => {
       if (this.onlyFavs() && this.favs.count() === 0) this.onlyFavs.set(false);
     });
 
-    this.load(true);
+    this.load();
   }
 
-  // --- Acciones ---
   search(value: string): void {
     this.query.set(value);
     if (value.trim()) this.category.set('');
     clearTimeout(this.searchTimer);
-    this.searchTimer = setTimeout(() => this.load(true), 350);
+    this.searchPending = true;
+    this.searchTimer = setTimeout(() => this.load(), 350);
   }
 
   clearSearch(): void {
     clearTimeout(this.searchTimer);
     this.query.set('');
-    this.load(true);
+    this.load();
   }
 
   selectCategory(slug: string): void {
     clearTimeout(this.searchTimer);
     this.category.set(slug);
     this.query.set('');
-    this.load(true);
+    this.load();
   }
 
   setSort(id: string): void {
     this.sortId.set(id);
-    this.load(true);
+    this.load();
   }
 
   toggleFavs(): void {
@@ -95,43 +110,38 @@ export class ProductsStore implements OnDestroy {
     this.category.set('');
     this.sortId.set('relevance');
     this.onlyFavs.set(false);
-    this.load(true);
+    this.load();
   }
 
-  loadMore(): void {
-    this.load(false);
+  goToPage(page: number): void {
+    if (this.searchPending || page < 1 || page > this.totalPages() || page === this.page()) return;
+    this.load(page);
   }
 
-  load(reset: boolean): void {
-    this.sub?.unsubscribe(); 
+  load(page = 1): void {
+    this.sub?.unsubscribe();
+    this.searchPending = false;
     this.error.set(false);
-
-    const skip = reset ? 0 : this.products().length;
-    if (reset) {
-      this.loading.set(true);
-      this.loadingMore.set(false);
-    } else {
-      this.loadingMore.set(true);
-    }
+    this.loading.set(true);
+    this.page.set(page);
 
     this.sub = this.api
       .list({
-        skip,
+        skip: (page - 1) * this.pageSize(),
         query: this.query().trim(),
         category: this.category(),
         sortId: this.sortId(),
       })
       .subscribe({
         next: (res) => {
+          if (page === 1) this.pageSize.set(res.products.length);
           this.total.set(res.total);
-          this.products.set(reset ? res.products : [...this.products(), ...res.products]);
+          this.products.set(res.products);
           this.loading.set(false);
-          this.loadingMore.set(false);
         },
         error: () => {
           this.error.set(true);
           this.loading.set(false);
-          this.loadingMore.set(false);
         },
       });
   }

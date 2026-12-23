@@ -5,7 +5,7 @@ import { ProductsResponse } from '../models/product';
 import { SORTS } from '../models/sort-option';
 
 const API = 'https://dummyjson.com';
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = 15;
 
 export interface ListQuery {
   skip: number;

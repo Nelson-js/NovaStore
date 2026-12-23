@@ -18,31 +18,43 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>
     <h3>No pudimos cargar los productos</h3>
     <p>Revisa tu conexión e inténtalo de nuevo.</p>
-    <button class="btn" type="button" (click)="store.load(true)">Reintentar</button>
-  </div>
-} @else if (store.visible().length === 0) {
-  <div class="state">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5M8.5 11h5" /></svg>
-    <h3>Sin resultados</h3>
-    <p>No encontramos productos que coincidan con tu búsqueda.</p>
-    <button class="btn" type="button" (click)="store.resetFilters()">Ver todo el catálogo</button>
+    <button class="btn" type="button" (click)="store.load(store.page())">Reintentar</button>
   </div>
 } @else {
-  <div class="grid">
-    @for (p of store.visible(); track p.id; let i = $index) {
-      <app-product-card [product]="p" [index]="i % 12" />
-    }
-  </div>
-
-  @if (store.hasMore()) {
-    <div class="more">
-      <button class="btn btn--ghost" type="button" [disabled]="store.loadingMore()" (click)="store.loadMore()">
-        @if (store.loadingMore()) {
-          <span class="spinner"></span> Cargando…
-        } @else {
-          Ver más productos
-        }
-      </button>
+  @if (store.visible().length === 0) {
+    <div class="state">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5M8.5 11h5" /></svg>
+      <h3>Sin resultados</h3>
+      <p>No encontramos productos que coincidan con tu búsqueda.</p>
+      <button class="btn" type="button" (click)="store.resetFilters()">Ver todo el catálogo</button>
     </div>
+  } @else {
+    <div class="grid">
+      @for (p of store.visible(); track p.id; let i = $index) {
+        <app-product-card [product]="p" [index]="i % 12" />
+      }
+    </div>
+  }
+
+  @if (store.totalPages() > 1) {
+    <nav class="pager" aria-label="Paginación de productos">
+      <button class="pager__btn" type="button" aria-label="Página anterior"
+        [disabled]="store.page() === 1" (click)="goToPage(store.page() - 1)">‹</button>
+
+      @for (n of store.pages(); track $index) {
+        @if (n === null) {
+          <span class="pager__gap">…</span>
+        } @else {
+          <button class="pager__btn" type="button"
+            [class.is-active]="n === store.page()"
+            [attr.aria-current]="n === store.page() ? 'page' : null"
+            [attr.aria-label]="'Página ' + n"
+            (click)="goToPage(n)">{{ n }}</button>
+        }
+      }
+
+      <button class="pager__btn" type="button" aria-label="Página siguiente"
+        [disabled]="store.page() === store.totalPages()" (click)="goToPage(store.page() + 1)">›</button>
+    </nav>
   }
 }
